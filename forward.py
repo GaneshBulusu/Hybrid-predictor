@@ -22,9 +22,10 @@ def forward_batch(model, batch, scaler, return_params=False):
     alpha_pred = 1 - torch.exp(-K0 * (t ** n))
 
     if return_params:
-        return alpha_pred, K0.item(), Ea.item(), m.item(),n
+        return alpha_pred, K0.item(), Ea.item(), n, m.item()
 
 
     return alpha_pred
+
 
 
