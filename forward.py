@@ -14,13 +14,14 @@ def forward_batch(model, batch, scaler, return_params=False):
 
     params = model(x)
 
-    K0, Ea, n, m = params[0]
+    K0, Ea, m = params[0]
 
     # Your kinetic equation here
     t = batch["Time(min)"]
     alpha_pred = 1 - torch.exp(-K0 * (t ** n))
 
     if return_params:
-        return alpha_pred, K0.item(), Ea.item(), n.item(), m.item()
+        return alpha_pred, K0.item(), Ea.item(), m.item()
+
 
     return alpha_pred
