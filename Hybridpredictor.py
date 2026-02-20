@@ -19,6 +19,7 @@ import pandas as pd
 import pickle
 import torch
 import torch.nn as nn
+from forward import forward_batch
 # ==========================================
 # 1. LOAD MODEL + SCALER
 # ==========================================
@@ -191,4 +192,5 @@ else:
             label="Download Results",
             data=out_df.to_excel(index=False, engine="openpyxl"),
             file_name="predicted_alpha_and_params.xlsx"
+
         )
